@@ -41,9 +41,13 @@ def video_index(device: str) -> int:
     return int(match.group(1)) if match else 10**9
 
 
+def _normalize_product(product: str) -> str:
+    return ' '.join(product.split())
+
+
 def is_fisheye_camera(product: str, vendor_id: str, product_id: str) -> bool:
     return (
-        product.strip() == FISHEYE_PRODUCT
+        _normalize_product(product) == _normalize_product(FISHEYE_PRODUCT)
         and vendor_id.lower() == FISHEYE_VENDOR_ID
         and product_id.lower() == FISHEYE_PRODUCT_ID
     )
