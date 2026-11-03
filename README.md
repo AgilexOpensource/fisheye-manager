@@ -9,7 +9,7 @@
 | `fisheye_manager_msgs` | Manager 使用的消息与服务接口 |
 | `fisheye_manager` | Python Manager 节点、YAML 存储和 launch 文件 |
 
-驱动仍是独立的 `fisheye_ros2`。Manager 只写 YAML 并 Include `fisheye_ros2/read_camera.launch.py`，不修改驱动包。
+驱动仍是独立的 `fisheye_ros2`。Manager 只写 YAML 并 Include `fisheye_ros2/fisheye_camera_node.launch.py`，不修改驱动包。
 
 **注意：运行多相机 launch 前，需要先 source 已安装 `fisheye_ros2` 的工作空间。**
 
@@ -67,7 +67,7 @@ cameras:
 |---|---|
 | `enabled` | multi-camera launch 是否创建该节点 |
 | `expected_usb_path` | 绑定用的稳定 USB 物理路径。启动多相机时由 launch 填进驱动参数 `usb_path`，不要写进 `parameters` |
-| `parameters` | 传给 `read_camera.launch.py` 的驱动参数，例如 `camera_name`、`camera_fps` |
+| `parameters` | 传给 `fisheye_camera_node.launch.py` 的驱动参数，例如 `camera_name`、`camera_fps` |
 
 所有 alias 的 `camera_name` 必须全局唯一。同一个 `expected_usb_path` 也不能分给两个 alias。
 
@@ -165,12 +165,12 @@ launch 只启动同时满足以下条件的 alias：
 - `enabled: true`
 - `expected_usb_path` 非空
 
-每台相机 Include 一次 `fisheye_ros2/read_camera.launch.py`。YAML 中未在驱动 `configurable_parameters` 声明的参数会在启动任何相机前报错。
+每台相机 Include 一次 `fisheye_ros2/fisheye_camera_node.launch.py`。YAML 中未在驱动 `configurable_parameters` 声明的参数会在启动任何相机前报错。
 
 单相机仍可直接使用驱动：
 
 ```bash
-ros2 launch fisheye_ros2 read_camera.launch.py
+ros2 launch fisheye_ros2 fisheye_camera_node.launch.py
 ```
 
 ## 测试

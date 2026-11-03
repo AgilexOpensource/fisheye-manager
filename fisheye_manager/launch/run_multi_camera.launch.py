@@ -37,9 +37,9 @@ def load_config(path):
 
 def load_camera_launch(path):
     spec = importlib.util.spec_from_file_location(
-        'fisheye_manager_read_camera_launch', path)
+        'fisheye_manager_camera_launch', path)
     if spec is None or spec.loader is None:
-        raise RuntimeError(f'Cannot load read_camera.launch.py from {path}')
+        raise RuntimeError(f'Cannot load fisheye_camera_node.launch.py from {path}')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -57,7 +57,7 @@ def launch_setup(context):
     config_path = os.path.expanduser(
         LaunchConfiguration('config_file').perform(context))
     camera_share = get_package_share_directory('fisheye_ros2')
-    camera_launch_path = os.path.join(camera_share, 'launch', 'read_camera.launch.py')
+    camera_launch_path = os.path.join(camera_share, 'launch', 'fisheye_camera_node.launch.py')
     camera_launch = load_camera_launch(camera_launch_path)
     valid_parameter_names = {
         parameter['name'] for parameter in camera_launch.configurable_parameters
@@ -83,7 +83,7 @@ def launch_setup(context):
         if unknown_parameters:
             raise RuntimeError(
                 f'Alias {alias} contains parameters not declared by '
-                f'read_camera.launch.py: {", ".join(unknown_parameters)}')
+                f'fisheye_camera_node.launch.py: {", ".join(unknown_parameters)}')
         launch_arguments = {
             name: launch_argument_value(value)
             for name, value in parameters.items()
